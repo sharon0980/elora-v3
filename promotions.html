@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a virtual layout walkthrough of a Brand Launch curated by ELORA EVENTOS. Step-by-step structure map of conception, popup installations, and product reveals.">
+  <title>Brand &amp; Launches Walkthrough | ELORA EVENTOS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- WebGL Canvas for interactive background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="content-wrapper">
+    <!-- NAVIGATION -->
+    <header class="interactive-el">
+      <a href="index.html" class="brand-logo gold-text">Elora Eventos</a>
+      <ul class="nav-links">
+        <li><a href="index.html#hero">Exhibition</a></li>
+        <li><a href="index.html#gallery">Showcases</a></li>
+        <li><a href="promotions.html" class="active">Launches</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+
+    <!-- HERO -->
+    <section class="subpage-hero">
+      <span class="timeline-phase gold-text" style="font-size: 0.95rem; margin-bottom: 10px;">Showcase 02</span>
+      <h1 class="subpage-title gold-text">Brand &amp; Launches</h1>
+      <p class="subpage-intro">We translate corporate identities and new product offerings into highly immersive, interactive physical spaces that capture media and public attention.</p>
+    </section>
+
+    <!-- SPECIALIZATIONS PANEL -->
+    <section class="subtypes-panel interactive-el">
+      <h4 class="subtypes-panel-title">Services Offered</h4>
+      <ul class="subtypes-panel-list">
+        <li>Launching Events</li>
+        <li>Promotional Campaigns</li>
+        <li>Brand Promotion Events</li>
+      </ul>
+    </section>
+
+    <!-- TIMELINE WALKTHROUGH -->
+    <section class="timeline-section">
+      <div class="vertical-timeline interactive-el">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-fill"></div>
+
+        <!-- Step 1 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 01</span>
+            <h3 class="timeline-title">Brand Identity Extraction</h3>
+            <p class="timeline-desc">We analyze the product's unique selling points to design a custom conceptual theme, lighting palette, and public interaction nodes.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 02</span>
+            <h3 class="timeline-title">Experiential Pop-Up Setup</h3>
+            <p class="timeline-desc">Rigging and assembly of custom geometric display cases, fabric backdrops, product presentation structures, and interactive lighting grids.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 03</span>
+            <h3 class="timeline-title">High-Impact Reveal Show</h3>
+            <p class="timeline-desc">Managing the grand product launch reveal using synchronized laser lights, smoke, theatrical sound effects, and digital stage projection mapping.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 04</span>
+            <h3 class="timeline-title">PR &amp; Media Amplification</h3>
+            <p class="timeline-desc">Distributing post-event PR press kits to media houses, releasing high-definition photo/video highlights, and securing influencer mentions.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-layout interactive-el">
+        <div class="contact-text">
+          <h2 class="gold-text">Design Your Masterpiece</h2>
+          <p>Whether it is an industrial summit or a royal ceremony, our consultants are ready to conceptualize your visual layouts and coordinate execution.</p>
+          <ul class="contact-briefs">
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-val">+91 98765 43210</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-val">atelier@eloraeventos.com</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-val">Panampilly Nagar, Kochi, Kerala</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form onsubmit="event.preventDefault(); alert('We have received your request. An Elora consultant will contact you with a 3D concept layout outline.');">
+            <div class="input-box">
+              <input type="text" id="name" placeholder=" " required>
+              <label for="name">Name</label>
+            </div>
+            <div class="input-box">
+              <input type="email" id="email" placeholder=" " required>
+              <label for="email">Email</label>
+            </div>
+            <div class="input-box">
+              <input type="text" id="event" value="Brand & Launches" placeholder=" " readonly>
+              <label for="event">Event Category</label>
+            </div>
+            <div class="input-box">
+              <textarea id="message" rows="4" placeholder=" " style="resize:none;" required></textarea>
+              <label for="message">Vision Outline</label>
+            </div>
+            <button type="submit" class="submit-btn">Consult Our Atelier</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2026 Elora Eventos. Luxury Gold &amp; Black 3D Virtual Gallery. Kochi, Kerala.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

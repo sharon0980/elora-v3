@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a virtual layout walkthrough of a Creative Production curated by ELORA EVENTOS. Step-by-step structure map of storyboards, rigging, and captures.">
+  <title>Creative Productions Walkthrough | ELORA EVENTOS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- WebGL Canvas for interactive background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="content-wrapper">
+    <!-- NAVIGATION -->
+    <header class="interactive-el">
+      <a href="index.html" class="brand-logo gold-text">Elora Eventos</a>
+      <ul class="nav-links">
+        <li><a href="index.html#hero">Exhibition</a></li>
+        <li><a href="index.html#gallery">Showcases</a></li>
+        <li><a href="productions.html" class="active">Productions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+
+    <!-- HERO -->
+    <section class="subpage-hero">
+      <span class="timeline-phase gold-text" style="font-size: 0.95rem; margin-bottom: 10px;">Showcase 05</span>
+      <h1 class="subpage-title gold-text">Creative Productions</h1>
+      <p class="subpage-intro">We engineer professional stage structures, advanced truss lighting rigs, and high-fidelity video recording environments for media campaigns and massive annual functions.</p>
+    </section>
+
+    <!-- SPECIALIZATIONS PANEL -->
+    <section class="subtypes-panel interactive-el">
+      <h4 class="subtypes-panel-title">Services Offered</h4>
+      <ul class="subtypes-panel-list">
+        <li>Photography Shoots</li>
+        <li>Video Shoots</li>
+        <li>Annual Functions</li>
+      </ul>
+    </section>
+
+    <!-- TIMELINE WALKTHROUGH -->
+    <section class="timeline-section">
+      <div class="vertical-timeline interactive-el">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-fill"></div>
+
+        <!-- Step 1 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 01</span>
+            <h3 class="timeline-title">Storyboard &amp; Script Calibration</h3>
+            <p class="timeline-desc">We align camera coordinates, frame ratios, script timings, lens schedules, and backstage displacement tracks for flawless timing.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 02</span>
+            <h3 class="timeline-title">Trussing &amp; Lighting Rigging</h3>
+            <p class="timeline-desc">Installing overhead aluminum lighting truss systems, softbox spots, background chroma-screens, multi-camera jib crane mounts, and sound rigs.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 03</span>
+            <h3 class="timeline-title">High-Fidelity Performance Capture</h3>
+            <p class="timeline-desc">Our directors lead active stage cues, audio recording levels check, crane swings, and multi-cam live switching for pristine captures.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 04</span>
+            <h3 class="timeline-title">Post-Production Edit &amp; Color</h3>
+            <p class="timeline-desc">Color grading log footage, compiling multicam video tracks, syncing high-fidelity sound tracks, and rendering cinematic final folders.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-layout interactive-el">
+        <div class="contact-text">
+          <h2 class="gold-text">Design Your Masterpiece</h2>
+          <p>Whether it is an industrial summit or a royal ceremony, our consultants are ready to conceptualize your visual layouts and coordinate execution.</p>
+          <ul class="contact-briefs">
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-val">+91 98765 43210</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-val">atelier@eloraeventos.com</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-val">Panampilly Nagar, Kochi, Kerala</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form onsubmit="event.preventDefault(); alert('We have received your request. An Elora consultant will contact you with a 3D concept layout outline.');">
+            <div class="input-box">
+              <input type="text" id="name" placeholder=" " required>
+              <label for="name">Name</label>
+            </div>
+            <div class="input-box">
+              <input type="email" id="email" placeholder=" " required>
+              <label for="email">Email</label>
+            </div>
+            <div class="input-box">
+              <input type="text" id="event" value="Productions" placeholder=" " readonly>
+              <label for="event">Event Category</label>
+            </div>
+            <div class="input-box">
+              <textarea id="message" rows="4" placeholder=" " style="resize:none;" required></textarea>
+              <label for="message">Vision Outline</label>
+            </div>
+            <button type="submit" class="submit-btn">Consult Our Atelier</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2026 Elora Eventos. Luxury Gold &amp; Black 3D Virtual Gallery. Kochi, Kerala.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

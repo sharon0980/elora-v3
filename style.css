@@ -1,0 +1,764 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap');
+
+/* ==========================================
+   DESIGN SYSTEM VARIABLES (GOLD & BLACK THEME)
+   ========================================== */
+:root {
+  --bg-dark: #0A0A0A;
+  --bg-card: #121212;
+  --bg-card-light: #1A1A1A;
+  
+  --color-gold: #D4AF37;
+  --color-gold-light: #FCF6BA;
+  --color-gold-dark: #AA7C11;
+  --color-gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA7C11 100%);
+  
+  --color-white: #FFFFFF;
+  --color-muted: #8E8E8E;
+  
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.15);
+  --shadow-gold-intense: 0 15px 45px rgba(212, 175, 55, 0.35);
+  --shadow-black: 0 20px 50px rgba(0, 0, 0, 0.6);
+  
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s ease;
+}
+
+/* ==========================================
+   RESET & SYSTEM BASES
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+}
+
+/* WebGL Canvas */
+#webgl-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+  box-shadow: 0 0 10px var(--color-gold);
+}
+
+/* Typography Scale */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+p {
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Gold Text Utility */
+.gold-text {
+  background: var(--color-gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* ==========================================
+   STRUCTURE LAYOUT
+   ========================================== */
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.interactive-el {
+  pointer-events: auto;
+}
+
+/* Floating Navigation Header */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 6%;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.brand-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-white);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: var(--transition-fast);
+  position: relative;
+  padding: 5px 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold-gradient);
+  transition: var(--transition-fast);
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* ==========================================
+   HERO / FRONT PAGE
+   ========================================== */
+.hero-section {
+  height: 100vh;
+  padding: 0 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 10vw, 8rem);
+  margin-bottom: 20px;
+  max-width: 1200px;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  max-width: 600px;
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 8%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+}
+
+.scroll-line {
+  width: 60px;
+  height: 1px;
+  background: var(--color-gold-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--color-gold);
+  animation: scrollLineAnimation 2s infinite;
+}
+
+@keyframes scrollLineAnimation {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* ==========================================
+   GALLERY SHOWCASE GRID (SCROLL REVEALED)
+   ========================================== */
+.gallery-section {
+  padding: 100px 8%;
+  min-height: 100vh;
+}
+
+.section-header {
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.section-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+/* The Responsive Showcase Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+/* Monochromatic Gold & Black card design */
+.showcase-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  aspect-ratio: 0.85;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-black);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  transform: translateY(50px);
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.showcase-card.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.showcase-card:hover {
+  background: var(--bg-card-light);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold), var(--shadow-black);
+}
+
+.card-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  opacity: 0.15;
+  color: var(--color-white);
+  transition: var(--transition-fast);
+}
+
+.showcase-card:hover .card-num {
+  opacity: 0.4;
+  color: var(--color-gold);
+}
+
+.card-content {
+  margin-top: auto;
+  transform: translateZ(30px); /* 3D layer lift */
+}
+
+.card-title {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+}
+
+.card-footer i {
+  transition: var(--transition-fast);
+}
+
+.showcase-card:hover .card-footer i {
+  transform: translateX(5px);
+}
+
+/* ==========================================
+   WALKTHROUGH SUB-PAGES STYLE
+   ========================================== */
+.subpage-hero {
+  height: 60vh;
+  padding: 0 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.subpage-title {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  margin-bottom: 20px;
+}
+
+.subpage-intro {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+.timeline-section {
+  padding: 100px 8%;
+  position: relative;
+}
+
+/* Vertical Timeline Path */
+.vertical-timeline {
+  max-width: 1000px;
+  margin: 50px auto 0 auto;
+  position: relative;
+  padding: 40px 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.timeline-line-fill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 0%; /* Filled via scroll JS */
+  background: var(--color-gold-gradient);
+  box-shadow: 0 0 10px var(--color-gold);
+}
+
+/* Timeline Item Block */
+.timeline-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 100px;
+  position: relative;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* The Glowing Node */
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  border: 3px solid rgba(212, 175, 55, 0.3);
+  z-index: 5;
+  transition: var(--transition-medium);
+}
+
+.timeline-item.active .timeline-node {
+  background: var(--color-gold);
+  border-color: var(--color-gold-light);
+  box-shadow: 0 0 15px var(--color-gold);
+  transform: translateX(-50%) scale(1.2);
+}
+
+/* The Walkthrough Card (Interactive 3D Tilt) */
+.timeline-card {
+  width: 45%;
+  background: var(--bg-card);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: var(--shadow-black);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: var(--transition-smooth);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.timeline-item:nth-child(odd) .timeline-card {
+  transform: translateX(-40px) translateY(40px);
+}
+
+.timeline-item:nth-child(even) .timeline-card {
+  transform: translateX(40px) translateY(40px);
+}
+
+.timeline-item.active .timeline-card {
+  opacity: 1;
+  transform: translate(0) !important;
+}
+
+.timeline-item.active .timeline-card:hover {
+  background: var(--bg-card-light);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold), var(--shadow-black);
+}
+
+.timeline-phase {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.timeline-title {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+.timeline-desc {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+/* Sub-type Tag Box inside specific pages */
+.subtypes-panel {
+  max-width: 1000px;
+  margin: 0 auto 50px auto;
+}
+
+.subtypes-panel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 15px;
+  letter-spacing: 0.08em;
+}
+
+.subtypes-panel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.subtypes-panel-list li {
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-white);
+  transition: var(--transition-fast);
+}
+
+.subtypes-panel-list li:hover {
+  border-color: var(--color-gold);
+  background: var(--bg-card-light);
+  box-shadow: 0 0 10px rgba(212,175,55,0.15);
+}
+
+/* ==========================================
+   CONTACT SECTION
+   ========================================== */
+.contact-section {
+  padding: 100px 8% 60px 8%;
+  background: #060606;
+  border-top: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.contact-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.contact-text h2 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  margin-bottom: 30px;
+}
+
+.contact-text p {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.contact-briefs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-brief-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  background: var(--bg-card);
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-black);
+}
+
+.contact-val {
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+/* Minimalist Form Card */
+.form-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 20px;
+  padding: 45px;
+  box-shadow: var(--shadow-black);
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-box input,
+.input-box textarea {
+  width: 100%;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.input-box label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  pointer-events: none;
+  transition: var(--transition-fast);
+}
+
+.input-box input:focus ~ label,
+.input-box input:not(:placeholder-shown) ~ label,
+.input-box textarea:focus ~ label,
+.input-box textarea:not(:placeholder-shown) ~ label {
+  top: -15px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+
+.input-box input:focus,
+.input-box textarea:focus {
+  border-bottom-color: var(--color-gold);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--color-gold-gradient);
+  color: var(--bg-dark);
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.submit-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+  text-align: center;
+  padding: 40px 0;
+  background: #040404;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================
+   RESPONSIVENESS (MOBILE/PC)
+   ========================================== */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 6%;
+  }
+  
+  .nav-links {
+    display: none; /* Minimalist mobile look */
+  }
+  
+  .hero-section {
+    padding: 0 6%;
+  }
+  
+  .gallery-section, .timeline-section {
+    padding: 60px 6%;
+  }
+  
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  /* Timeline stacking on Mobile */
+  .vertical-timeline {
+    padding-left: 20px;
+  }
+  
+  .timeline-line {
+    left: 8px;
+  }
+  
+  .timeline-line-fill {
+    left: 8px;
+  }
+  
+  .timeline-item {
+    flex-direction: column !important;
+    align-items: flex-start;
+  }
+  
+  .timeline-node {
+    left: 8px;
+  }
+  
+  .timeline-card {
+    width: calc(100% - 25px);
+    margin-left: 25px !important;
+    padding: 30px 20px;
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-card,
+  .timeline-item:nth-child(even) .timeline-card {
+    transform: translateX(20px) translateY(40px);
+  }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a virtual layout walkthrough of a Royal Wedding curated by ELORA EVENTOS. Step-by-step structure map of stage setups, sacred ceremonies, and receptions.">
+  <title>Royal Weddings Walkthrough | ELORA EVENTOS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- WebGL Canvas for interactive background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="content-wrapper">
+    <!-- NAVIGATION -->
+    <header class="interactive-el">
+      <a href="index.html" class="brand-logo gold-text">Elora Eventos</a>
+      <ul class="nav-links">
+        <li><a href="index.html#hero">Exhibition</a></li>
+        <li><a href="index.html#gallery">Showcases</a></li>
+        <li><a href="weddings.html" class="active">Weddings</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+
+    <!-- HERO -->
+    <section class="subpage-hero">
+      <span class="timeline-phase gold-text" style="font-size: 0.95rem; margin-bottom: 10px;">Showcase 03</span>
+      <h1 class="subpage-title gold-text">Royal Weddings</h1>
+      <p class="subpage-intro">We elevate traditional ceremonies and milestone matrimonial unions into royal, monumental experiences with exquisite floral architectures and elite hospitality.</p>
+    </section>
+
+    <!-- SPECIALIZATIONS PANEL -->
+    <section class="subtypes-panel interactive-el">
+      <h4 class="subtypes-panel-title">Services Offered</h4>
+      <ul class="subtypes-panel-list">
+        <li>Traditional Weddings</li>
+        <li>Engagement Parties</li>
+        <li>Anniversary Parties</li>
+      </ul>
+    </section>
+
+    <!-- TIMELINE WALKTHROUGH -->
+    <section class="timeline-section">
+      <div class="vertical-timeline interactive-el">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-fill"></div>
+
+        <!-- Step 1 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 01</span>
+            <h3 class="timeline-title">Floral &amp; Structural Design</h3>
+            <p class="timeline-desc">Coordinating layout floorplans, wooden Mandapam carvings, color-coordinated fabric overlays, and traditional hanging jasmine schemes.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 02</span>
+            <h3 class="timeline-title">Stage &amp; Lighting Assembly</h3>
+            <p class="timeline-desc">Building floating stages, casting warm golden spot lighting, setting up traditional brass oil lamps, and arranging guest seating configurations.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 03</span>
+            <h3 class="timeline-title">Sacred Hour Hospitality</h3>
+            <p class="timeline-desc">Welcoming guests with classical instrumental bands, managing the wedding ceremony timing, and serving the multi-course traditional feast.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 04</span>
+            <h3 class="timeline-title">Evening Reception &amp; Toast</h3>
+            <p class="timeline-desc">Transforming the lawn with contemporary fairy lights, setting up live musical fusion stages, coordinating cake-cutting, and orchestrating photo shoots.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-layout interactive-el">
+        <div class="contact-text">
+          <h2 class="gold-text">Design Your Masterpiece</h2>
+          <p>Whether it is an industrial summit or a royal ceremony, our consultants are ready to conceptualize your visual layouts and coordinate execution.</p>
+          <ul class="contact-briefs">
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-val">+91 98765 43210</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-val">atelier@eloraeventos.com</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-val">Panampilly Nagar, Kochi, Kerala</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form onsubmit="event.preventDefault(); alert('We have received your request. An Elora consultant will contact you with a 3D concept layout outline.');">
+            <div class="input-box">
+              <input type="text" id="name" placeholder=" " required>
+              <label for="name">Name</label>
+            </div>
+            <div class="input-box">
+              <input type="email" id="email" placeholder=" " required>
+              <label for="email">Email</label>
+            </div>
+            <div class="input-box">
+              <input type="text" id="event" value="Royal Weddings" placeholder=" " readonly>
+              <label for="event">Event Category</label>
+            </div>
+            <div class="input-box">
+              <textarea id="message" rows="4" placeholder=" " style="resize:none;" required></textarea>
+              <label for="message">Vision Outline</label>
+            </div>
+            <button type="submit" class="submit-btn">Consult Our Atelier</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2026 Elora Eventos. Luxury Gold &amp; Black 3D Virtual Gallery. Kochi, Kerala.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

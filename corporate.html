@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore a virtual layout walkthrough of a Corporate Conclave curated by ELORA EVENTOS. Step-by-step structure map of registration, keynote stage, and galas.">
+  <title>Corporate Conclaves Walkthrough | ELORA EVENTOS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- WebGL Canvas for interactive background -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="content-wrapper">
+    <!-- NAVIGATION -->
+    <header class="interactive-el">
+      <a href="index.html" class="brand-logo gold-text">Elora Eventos</a>
+      <ul class="nav-links">
+        <li><a href="index.html#hero">Exhibition</a></li>
+        <li><a href="index.html#gallery">Showcases</a></li>
+        <li><a href="corporate.html" class="active">Corporate</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+
+    <!-- HERO -->
+    <section class="subpage-hero">
+      <span class="timeline-phase gold-text" style="font-size: 0.95rem; margin-bottom: 10px;">Showcase 01</span>
+      <h1 class="subpage-title gold-text">Corporate &amp; Conclaves</h1>
+      <p class="subpage-intro">We engineer high-fidelity professional environments that facilitate seamless communication, academic knowledge sharing, and high-powered executive deal-making.</p>
+    </section>
+
+    <!-- SPECIALIZATIONS PANEL -->
+    <section class="subtypes-panel interactive-el">
+      <h4 class="subtypes-panel-title">Services Offered</h4>
+      <ul class="subtypes-panel-list">
+        <li>Media Conferences</li>
+        <li>Seminars / Industrial Events</li>
+        <li>Management Events</li>
+        <li>Training Programs</li>
+        <li>Business Meetings</li>
+      </ul>
+    </section>
+
+    <!-- TIMELINE WALKTHROUGH -->
+    <section class="timeline-section">
+      <div class="vertical-timeline interactive-el">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-fill"></div>
+
+        <!-- Step 1 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 01</span>
+            <h3 class="timeline-title">Agenda &amp; Setup Calibration</h3>
+            <p class="timeline-desc">We map out presentation schedules, speaker requirements, custom slide resolutions, and teleprompter coordinates to ensure the technical crew is completely synchronized.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 02</span>
+            <h3 class="timeline-title">High-Tech Stage Assembly</h3>
+            <p class="timeline-desc">Installation of gloss-black staging structures, contemporary glass podiums, surround-sound line-arrays, and fine-pitch modular LED display backdrops.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 03</span>
+            <h3 class="timeline-title">Technical Cue Management</h3>
+            <p class="timeline-desc">Our backstage directors run seamless transitions for live video feeds, slide switches, speaker timers, and Q&amp;A wireless microphone coordinates.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-phase">Phase 04</span>
+            <h3 class="timeline-title">Attendee Analytics &amp; Media Wrap</h3>
+            <p class="timeline-desc">We compile attendance check-in metrics, distribute digital media packages to press channels, and execute site teardowns cleanly.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+      <div class="contact-layout interactive-el">
+        <div class="contact-text">
+          <h2 class="gold-text">Design Your Masterpiece</h2>
+          <p>Whether it is an industrial summit or a royal ceremony, our consultants are ready to conceptualize your visual layouts and coordinate execution.</p>
+          <ul class="contact-briefs">
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-val">+91 98765 43210</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-val">atelier@eloraeventos.com</div>
+            </li>
+            <li class="contact-brief-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-val">Panampilly Nagar, Kochi, Kerala</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form onsubmit="event.preventDefault(); alert('We have received your request. An Elora consultant will contact you with a 3D concept layout outline.');">
+            <div class="input-box">
+              <input type="text" id="name" placeholder=" " required>
+              <label for="name">Name</label>
+            </div>
+            <div class="input-box">
+              <input type="email" id="email" placeholder=" " required>
+              <label for="email">Email</label>
+            </div>
+            <div class="input-box">
+              <input type="text" id="event" value="Corporate & Conclaves" placeholder=" " readonly>
+              <label for="event">Event Category</label>
+            </div>
+            <div class="input-box">
+              <textarea id="message" rows="4" placeholder=" " style="resize:none;" required></textarea>
+              <label for="message">Vision Outline</label>
+            </div>
+            <button type="submit" class="submit-btn">Consult Our Atelier</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2026 Elora Eventos. Luxury Gold &amp; Black 3D Virtual Gallery. Kochi, Kerala.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
